@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Universe for Lavanya ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="starField" class="star-field" aria-hidden="true"></div>
+    <main class="welcome-screen">
+
+        <div class="stars">✦　 ✧　 ⋆　 ✦　 ✧</div>
+
+        <p class="small-text"><b>A LITTLE SURPRISE FOR YOU</b></p>
+
+        <h1>❤️ Oii, Lavanya! ❤️</h1>
+
+        <p class="message">
+            <i>I created a little universe
+            just for you.</i>
+            <br>
+            <i>Are you ready to explore it?</i>
+        </p>
+
+        <button id="enterButton">
+            Enter My Universe
+        </button>
+
+        <p id="surpriseMessage" class="hidden">
+            Happy Birthday, Lavanya My Bestfriend!
+            <br>
+            Let the beautiful memories begin.
+        </p>
+
+        <button id="memoriesButton" class="hidden">
+    Explore Our Memories 📸
+        </button>
+
+    </main>
+
+<section id="memorySection" class="memory-section hidden">
+
+    <div class="memory-heading">
+
+        <p class="small-text">OUR LITTLE WORLD</p>
+
+        <h2>Some Memories Never Fade 💗</h2>
+
+        <p>
+            A collection of random moments,
+            endless laughter and beautiful memories.
+        </p>
+
+    </div>
+
+    <div class="memory-grid">
+
+        <div class="memory-card">
+            <img src="images/memory1.jpeg" alt="Our first memory">
+            <div class="photo-caption">
+                <h3>Memory No. 1 ✨</h3>
+                <p>Where it all started. Here’s to a million more miles walked together.</p>
+            </div>
+        </div>
+
+        <div class="memory-card">
+            <img src="images/memory2.jpg" alt="A beautiful moment">
+            <div class="photo-caption">
+                <h3>Memory No. 2 💗</h3>
+                <p>My favorite human in her element effortlessly spreading warmth and smiles.</p>
+            </div>
+        </div>
+
+        <div class="memory-card">
+            <img src="images/memory3.jpg" alt="A happy moment together">
+            <div class="photo-caption">
+                <h3>Memory No. 3 💫</h3>
+                <p>Serving main character energy in ethnic wear.</p>
+            </div>
+        </div>
+
+        <div class="memory-card">
+            <img src="images/memory4.jpg" alt="Another special memory">
+            <div class="photo-caption">
+                <h3>Memory No. 4 🥹</h3>
+                <p>The prettiest soul with the warmest heart. Lucky doesn't even begin to cover how I feel having you as my best friend.</p>
+            </div>
+        </div>
+
+    </div>
+
+
+<p class="memory-ending">
+    And these are just a few of our million memories. ❤️
+</p>
+
+<button id="secretsButton">
+    Discover Five Little Secrets ⭐
+</button>
+
+</section>
+
+<!-- FIVE SECRETS SECTION -->
+
+<section id="secretsSection"
+         class="secrets-section hidden">
+
+    <p class="small-text">A LITTLE SOMETHING FROM ME</p>
+
+    <h2>Five Stars, Five Secrets ✨</h2>
+
+    <p class="secrets-intro">
+        Every star has something special
+        waiting for you. Tap to discover!
+    </p>
+
+    <div class="star-grid">
+
+        <button class="star-button"
+                data-message="You’re the person I go to when I want to talk about anything, and more importantly, when I’m feeling low or sad, you always know how to heal me. Keep being unapologetically you."
+                aria-pressed="false">
+            ⭐
+            <span>Star 1</span>
+        </button>
+
+        <button class="star-button"
+                data-message="Some of my favourite memories are the simplest ones spending time with you, laughing at random things and turning nothing into a whole story."
+                aria-pressed="false">
+            ⭐
+            <span>Star 2</span>
+        </button>
+
+        <button class="star-button"
+                data-message="You are equal parts cute, chaotic, stubborn and caring… and somehow that combination is just YOU. Never change!"
+                aria-pressed="false">
+            ⭐
+            <span>Star 3</span>
+        </button>
+
+        <button class="star-button"
+                data-message="No matter how busy life gets or how far our paths take us, I'll always make time to listen, laugh and cheer you on.
+                "
+                aria-pressed="false">
+            ⭐
+            <span>Star 4</span>
+        </button>
+
+        <button class="star-button"
+                data-message="On days when you doubt yourself, remember you're capable of more than you think. Keep shining."
+                aria-pressed="false">
+            ⭐
+            <span>Star 5</span>
+        </button>
+
+    </div>
+
+    <div id="secretMessage"
+         class="secret-message hidden"
+         aria-live="polite">
+    </div>
+    <button id="challengeButton" class="hidden">
+    Take the Friendship Challenge 😂
+</button>
+
+</section>
+</section>
+
+<!-- FRIENDSHIP CHALLENGE -->
+
+<section id="challengeSection"
+         class="challenge-section hidden">
+
+    <p class="small-text">A VERY SERIOUS TEST 😂</p>
+
+    <h2>How Well Do You Know Our Friendship?</h2>
+
+    <p class="challenge-intro">
+        Five questions. Unlimited nonsense.
+        Let's see what happens!
+    </p>
+
+    <!-- Progress -->
+
+    <div class="quiz-progress-area">
+
+        <p id="quizCounter">Question 1 of 5</p>
+
+        <div class="progress-track">
+            <div id="quizProgressFill"></div>
+        </div>
+
+    </div>
+
+    <!-- Questions -->
+
+    <div id="quizCard" class="quiz-card">
+
+        <h3 id="quizQuestion"></h3>
+
+        <div id="quizOptions" class="quiz-options">
+        </div>
+
+    </div>
+
+    <!-- Final result -->
+
+    <div id="quizResult"
+         class="quiz-result hidden">
+
+        <div class="result-star">🌟</div>
+
+        <h3>CONGRATULATIONS!</h3>
+
+        <p>
+            You have officially been sentenced
+            to a lifetime of tolerating this bewada.
+            😂❤️
+        </p>
+
+        <p class="result-subtitle">
+            No refunds. No cancellations.
+            Friendship subscription renewed forever!
+        </p>
+
+        <button id="restartQuiz">
+            Play Again 😂
+        </button>
+
+    </div>
+
+</section>
+
+<!-- FINAL BIRTHDAY LETTER -->
+
+<section id="letterSection" class="letter-section hidden">
+
+    <p class="small-text">SOMETHING FROM MY HEART</p>
+
+    <h2>One Last Thing, re... ❤️</h2>
+
+    <p class="letter-intro">
+        Before you leave this little universe,
+        there's something I want you to read.
+    </p>
+
+    
+<div class="envelope-container">
+
+    <div class="envelope" id="envelope">
+
+        <div class="envelope-back"></div>
+
+        <div class="letter-paper">
+            <h2>Dear Lavanya ❤️</h2>
+
+            <p>
+                Happy Birthday, Lavanya!
+                Thank you for all the laughter, random
+                conversations, silly moments and
+                memories that make life beautiful.
+                You are one of the most special people
+                in my life. Never stop being you, wonderful self!
+                I hope your life is always filled with
+                happiness, success, laughter and love.
+                No matter what happens, I'll always
+                cherish our friendship.
+                With lots of love,
+                Your Bestfriend(IG I'm!)❤️
+            </p>
+        </div>
+
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+
+    </div>
+
+</div>
+
+    <button id="openLetterButton">
+        Open Your Letter 💌
+    </button>
+
+    <button id="finalSurpriseButton" class="hidden">
+        One Last Surprise ✨
+    </button>
+
+    <div id="finalSurprise" class="final-surprise hidden">
+
+        <h2>Happy Birthday, Mera Bestfriend! 🎂</h2>
+
+        <p>
+            Keep smiling, keep shining,
+            keep being your crazy self!
+        </p>
+
+        <h3>Count on Me. Always. ❤️</h3>
+
+        <p>With lots of friendship and memories!</p>
+        <p>Yours: <i> Hanish</i></p>
+        <p><i>I hope you like it re! Bye!</i></p>
+
+        <div class="final-stars">✨ ⭐ ✨</div>
+
+    </div>
+
+</section>
+
+    <script src="script.js"></script>
+</body>
+</html>

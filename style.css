@@ -1,0 +1,727 @@
+
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background:
+        radial-gradient(circle at top, #422044, #170d24 65%);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    isolation: isolate;
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+h1, h2, h3 {
+    line-height: 1.4;
+}
+
+p {
+    line-height: 1.8;
+}
+
+
+
+/* MAGICAL GALAXY BACKGROUND */
+
+/* body {
+    position: relative;
+    overflow-x: hidden;
+    isolation: isolate;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(157, 78, 221, 0.25),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(255, 175, 204, 0.13),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #090018,
+            #240046,
+            #3c096c,
+            #10002b
+        );
+} */
+
+/* Star container */
+
+.star-field {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Individual stars */
+
+.floating-star {
+    position: absolute;
+    color: #ffe5ff;
+    opacity: 0.65;
+
+    text-shadow:
+        0 0 8px #ffb6ff,
+        0 0 18px #c77dff;
+
+    animation: floatingStars ease-in-out infinite alternate;
+}
+
+/* Floating and sparkling animation */
+
+@keyframes floatingStars {
+
+    0% {
+        transform: translate(0, 0) scale(0.7);
+        opacity: 0.25;
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(
+            calc(var(--move-x) / 2),
+            calc(var(--move-y) / 2)
+        ) scale(1.2);
+    }
+
+    100% {
+        transform: translate(
+            var(--move-x),
+            var(--move-y)
+        ) scale(0.8);
+        opacity: 0.5;
+    }
+}
+
+/* Keep website content above the stars */
+
+.welcome-screen,
+.memory-section,
+.secrets-section,
+.challenge-section {
+    position: relative;
+    z-index: 1;
+}
+
+
+
+/* KEEP CONTENT ABOVE BACKGROUND */
+
+.welcome-screen,
+section {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* WELCOME SCREEN */
+
+.welcome-screen {
+    min-height: 100vh;
+    padding: 100px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.stars {
+    font-size: 35px;
+    margin-bottom: 20px;
+    animation: sparkle 2s infinite alternate;
+}
+
+@keyframes sparkle {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.15);
+    }
+}
+
+.small-text {
+    color: #ffd5e5;
+    font-size: 15px;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.welcome-screen h1 {
+    color: #ffb6d0;
+    font-size: clamp(35px, 7vw, 60px);
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px #ff7cae;
+}
+
+.message {
+    max-width: 600px;
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: #f8e9f0;
+}
+
+#surpriseMessage {
+    margin: 25px 0;
+    animation: fadeIn 1s ease;
+}
+
+#surpriseMessage h2 {
+    color: #ffd0e2;
+    margin-bottom: 10px;
+}
+
+#surpriseMessage p {
+    color: #f5e5ee;
+}
+
+
+/* COMMON BUTTON DESIGN */
+
+button {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 14px 25px;
+    border-radius: 30px;
+    color: #4a1734;
+    background: linear-gradient(135deg, #ffb5d0, #ffe0ec);
+    box-shadow: 0 5px 18px rgba(255, 130, 180, 0.25);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+    margin: 12px 5px;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 8px 25px rgba(255, 130, 180, 0.45);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+
+/* GENERAL SECTIONS */
+
+section {
+    width: 90%;
+    max-width: 950px;
+    margin: 50px auto;
+    padding: 45px 25px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 190, 220, 0.2);
+    border-radius: 25px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.8s ease;
+}
+
+section h2 {
+    color: #ffc2dc;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    color: #f4dce8;
+    margin-bottom: 30px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* MEMORY GALLERY */
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.memory-card {
+    background: rgba(255, 255, 255, 0.09);
+    padding: 12px;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.memory-card:hover {
+    transform: translateY(-8px);
+}
+
+.memory-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+.photo-caption {
+    padding: 15px 8px 8px;
+}
+
+.photo-caption h3 {
+    color: #ffc1db;
+    margin-bottom: 7px;
+}
+
+.photo-caption p {
+    font-size: 14px;
+    color: #f4e4ec;
+}
+
+.memory-ending {
+    color: #ffd6e7;
+    margin: 25px auto;
+    max-width: 600px;
+}
+
+
+
+/* FIVE SECRETS SECTION */
+
+.secrets-section {
+    width: 100%;
+    max-width: 800px;
+    padding: 70px 15px;
+    margin: 30px auto;
+}
+
+.secrets-section h2 {
+    color: #ffc8dd;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.secrets-intro {
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+#secretsButton {
+    margin-top: 25px;
+}
+
+.star-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+}
+
+.star-button {
+    min-width: 0;
+    min-height: 115px;
+    padding: 15px 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    border-radius: 18px;
+    border: 1px solid rgba(255, 200, 221, 0.5);
+
+    background: rgba(255, 175, 204, 0.13);
+    color: white;
+
+    font-size: 35px;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.star-button span {
+    font-size: 12px;
+}
+
+.star-button:hover {
+    background: rgba(255, 175, 204, 0.35);
+    transform: translateY(-8px) rotate(5deg);
+}
+
+.star-button.selected {
+    background: rgba(255, 175, 204, 0.4);
+    border-color: #ffc8dd;
+    box-shadow: 0 0 20px rgba(255, 200, 221, 0.4);
+}
+
+.secret-message {
+    margin-top: 35px;
+    padding: 25px;
+
+    border-radius: 18px;
+    border: 1px solid rgba(255, 200, 221, 0.5);
+
+    background: rgba(255, 200, 221, 0.12);
+
+    color: #ffc8dd;
+    font-size: 18px;
+    line-height: 1.9;
+
+    animation: revealMessage 0.5s ease;
+}
+
+@keyframes revealMessage {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .star-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .secrets-section h2 {
+        font-size: 25px;
+    }
+
+}
+
+
+
+/* QUIZ SECTION */
+
+.quiz-progress-area {
+    max-width: 600px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+#quizCounter {
+    color: #ffd5e6;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.progress-track {
+    height: 10px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#quizProgressFill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff8fbc, #ffe0a8);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.quiz-card {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+}
+
+.quiz-card h3 {
+    color: #ffe0ed;
+    margin-bottom: 25px;
+    font-size: 21px;
+}
+
+#quizOptions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#quizOptions button {
+    width: 100%;
+    margin: 0;
+    color: #ffe4ef;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 190, 220, 0.3);
+    box-shadow: none;
+}
+
+#quizOptions button:hover {
+    background: rgba(255, 150, 190, 0.3);
+}
+
+.quiz-result {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 30px 20px;
+    border-radius: 20px;
+    background: rgba(255, 180, 210, 0.12);
+    animation: fadeIn 1s ease;
+}
+
+.quiz-result h2 {
+    color: #ffe0a8;
+}
+
+.quiz-result p {
+    color: #ffe5ef;
+    margin-top: 12px;
+}
+
+
+/* BIRTHDAY LETTER */
+
+.letter-intro {
+    color: #ffe0ed;
+    margin: 15px auto;
+    max-width: 550px;
+}
+
+.envelope-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 180px 15px 60px;
+    overflow: visible;
+}
+
+.envelope {
+    position: relative;
+    width: 320px;
+    height: 220px;
+    background: #ed82aa;
+    border-radius: 0 0 15px 15px;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #e77ca5;
+    border-radius: 0 0 15px 15px;
+    z-index: 0;
+}
+
+.letter-paper {
+    position: absolute;
+    width: 90%;
+    height: 270px;
+    left: 5%;
+    bottom: 10px;
+    padding: 20px;
+    box-sizing: border-box;
+    background: #fffdf5;
+    color: #333;
+    border-radius: 8px;
+    overflow-y: auto;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0);
+    z-index: 1;
+    transition: transform 1s ease,
+                opacity 0.5s ease,
+                visibility 0s linear 0.5s;
+}
+
+.letter-paper h2 {
+    color: #bd466f;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.letter-paper p {
+    font-size: 15px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #f18bb3;
+    clip-path: polygon(
+        0 0,
+        50% 55%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+    border-radius: 0 0 15px 15px;
+    z-index: 3;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 55%;
+    background: #f5b3c9;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 4;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.open .letter-paper {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-140px);
+    z-index: 5;
+    transition: transform 1s ease,
+                opacity 0.5s ease,
+                visibility 0s;
+}
+
+
+/* FINAL SURPRISE */
+
+.final-surprise {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px 20px;
+    border-radius: 20px;
+    background: rgba(255, 190, 220, 0.12);
+    animation: fadeIn 1s ease;
+}
+
+.final-surprise h2 {
+    color: #ffe0a8;
+    font-size: 28px;
+}
+
+.final-surprise p {
+    color: #ffe5ef;
+    margin: 15px 0;
+}
+
+.final-surprise h3 {
+    color: #ffc2dc;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .welcome-screen {
+        padding: 70px 18px;
+    }
+
+    .message {
+        font-size: 16px;
+    }
+
+    section {
+        width: 94%;
+        padding: 30px 15px;
+        margin: 30px auto;
+    }
+
+    section h2 {
+        font-size: 24px;
+    }
+
+    .memory-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .memory-card img {
+        height: 250px;
+    }
+
+    .star-grid {
+        gap: 10px;
+    }
+
+    .star-button {
+        width: 55px;
+        height: 55px;
+        font-size: 25px;
+    }
+
+    .quiz-card {
+        padding: 18px;
+    }
+
+    .quiz-card h3 {
+        font-size: 18px;
+    }
+
+    .envelope {
+        width: 280px;
+        height: 200px;
+    }
+
+    .letter-paper {
+        height: 250px;
+        padding: 15px;
+    }
+
+    .letter-paper p {
+        font-size: 14px;
+    }
+
+    .final-surprise h2 {
+        font-size: 23px;
+    }
+
+}
+
+@media (max-width: 350px) {
+
+    .envelope {
+        width: 245px;
+        height: 185px;
+    }
+
+    .letter-paper {
+        height: 235px;
+    }
+
+}
